@@ -46,3 +46,8 @@ Set these environment variables (Vercel project settings, or `.env.local`). Neve
 Also enable the Google Wallet API in the Google Cloud project, and add the service account email as a user in the Wallet Console.
 
 Before a public launch: request publishing access, use Google's official button artwork, and require sign-in on `/api/wallet-pass`.
+
+## Apple Wallet semantic pass (code only)
+
+`lib/apple-pass.ts` builds the `pass.json` content for an iOS 26 semantic boarding pass from the sample data.
+It is not signed or packaged, so it cannot be added to an iPhone. That needs an Apple Developer Program membership and a Pass Type ID certificate.

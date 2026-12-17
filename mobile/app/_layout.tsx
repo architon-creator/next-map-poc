@@ -5,6 +5,7 @@ export default function Layout() {
     <Stack>
       <Stack.Screen name="index" options={{ title: "Flight search" }} />
       <Stack.Screen name="results" options={{ title: "Select flight" }} />
+      <Stack.Screen name="device" options={{ title: "Device details" }} />
     </Stack>
   );
 }

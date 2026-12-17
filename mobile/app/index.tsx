@@ -48,6 +48,9 @@ export default function Search() {
       <Pressable style={styles.button} onPress={search} accessibilityRole="button">
         <Text style={styles.buttonText}>Search</Text>
       </Pressable>
+      <Pressable style={styles.link} onPress={() => router.push("/device")} accessibilityRole="button">
+        <Text style={styles.linkText}>Device details (bridge test)</Text>
+      </Pressable>
     </ScrollView>
   );
 }
@@ -58,5 +61,7 @@ const styles = StyleSheet.create({
   input: { borderWidth: 1, borderColor: "#ccc", borderRadius: 8, padding: 12, fontSize: 18 },
   error: { color: "#b00020", marginTop: 12 },
   button: { marginTop: 24, backgroundColor: "#0b2545", padding: 16, borderRadius: 999, alignItems: "center" },
+  link: { marginTop: 16, padding: 12, alignItems: "center" },
+  linkText: { color: "#0b2545", fontSize: 16 },
   buttonText: { color: "#fff", fontSize: 18 },
 });

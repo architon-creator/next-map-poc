@@ -47,7 +47,18 @@ Also enable the Google Wallet API in the Google Cloud project, and add the servi
 
 Before a public launch: request publishing access, use Google's official button artwork, and require sign-in on `/api/wallet-pass`.
 
-## Apple Wallet semantic pass (code only)
+## Apple Wallet semantic pass
 
-`lib/apple-pass.ts` builds the `pass.json` content for an iOS 26 semantic boarding pass from the sample data.
-It is not signed or packaged, so it cannot be added to an iPhone. That needs an Apple Developer Program membership and a Pass Type ID certificate.
+`/api/apple-pass` signs and returns a `.pkpass` for the sample flight ("Add to Apple Wallet" on `/boarding-pass`).
+Not yet tested with a real Apple certificate or iPhone. Until these variables are set it replies "not set up":
+
+| Variable | Value |
+|---|---|
+| `APPLE_PASS_TYPE_ID` | Pass Type ID, e.g. `pass.com.yourname.boarding` |
+| `APPLE_TEAM_ID` | Apple Developer Team ID |
+| `APPLE_PASS_CERT` | Pass Type ID certificate (PEM) |
+| `APPLE_PASS_KEY` | Its private key (PEM, secret) |
+| `APPLE_PASS_KEY_PASSPHRASE` | Only if the key is encrypted |
+| `APPLE_WWDR_CERT` | Apple WWDR intermediate certificate (PEM) |
+
+A certificate needs Apple Developer Program membership. Never commit the key.

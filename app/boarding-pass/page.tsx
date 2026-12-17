@@ -28,6 +28,9 @@ export default function BoardingPassPage() {
       <a href="/api/wallet-pass" style={{ display: "block", marginTop: 16, padding: 14, borderRadius: 999, background: "#000", color: "#fff", textAlign: "center", textDecoration: "none" }}>
         Add to Google Wallet
       </a>
+      <a href="/api/apple-pass" style={{ display: "block", marginTop: 12, padding: 14, borderRadius: 999, background: "#000", color: "#fff", textAlign: "center", textDecoration: "none" }}>
+        Add to Apple Wallet
+      </a>
     </main>
   );
 }

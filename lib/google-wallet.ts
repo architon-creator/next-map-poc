@@ -3,7 +3,7 @@ import { pass } from "./boarding-pass";
 
 const b64 = (v: object) => Buffer.from(JSON.stringify(v)).toString("base64url");
 
-export function walletSaveUrl(issuerId: string, email: string, privateKey: string) {
+export function passData(issuerId: string) {
   const classId = `${issuerId}.${pass.carrierCode}${pass.flightNumber}_${pass.departure.slice(0, 10)}`;
 
   const flightClass = {
@@ -29,15 +29,63 @@ export function walletSaveUrl(issuerId: string, email: string, privateKey: strin
     barcode: { type: "QR_CODE", value: `POC-${pass.bookingRef}-${pass.seat}` },
   };
 
-  const unsigned = `${b64({ alg: "RS256", typ: "JWT" })}.${b64({
-    iss: email,
-    aud: "google",
-    typ: "savetowallet",
-    iat: Math.floor(Date.now() / 1000),
-    origins: [],
-    payload: { flightClasses: [flightClass], flightObjects: [flightObject] },
-  })}`;
+  return { flightClass, flightObject };
+}
 
+function signJwt(claims: object, privateKey: string) {
+  const unsigned = `${b64({ alg: "RS256", typ: "JWT" })}.${b64(claims)}`;
   const signature = createSign("RSA-SHA256").update(unsigned).sign(privateKey, "base64url");
-  return `https://pay.google.com/gp/v/save/${unsigned}.${signature}`;
+  return `${unsigned}.${signature}`;
+}
+
+export function walletSaveUrl(issuerId: string, email: string, privateKey: string) {
+  const { flightClass, flightObject } = passData(issuerId);
+  const jwt = signJwt(
+    {
+      iss: email,
+      aud: "google",
+      typ: "savetowallet",
+      iat: Math.floor(Date.now() / 1000),
+      origins: [],
+      payload: { flightClasses: [flightClass], flightObjects: [flightObject] },
+    },
+    privateKey,
+  );
+  return `https://pay.google.com/gp/v/save/${jwt}`;
+}
+
+// Temporary diagnostic: creates the same pass through the REST API to see Google's errors.
+export async function checkWallet(issuerId: string, email: string, privateKey: string) {
+  const now = Math.floor(Date.now() / 1000);
+  const assertion = signJwt(
+    {
+      iss: email,
+      scope: "https://www.googleapis.com/auth/wallet_object.issuer",
+      aud: "https://oauth2.googleapis.com/token",
+      iat: now,
+      exp: now + 600,
+    },
+    privateKey,
+  );
+  const tokenRes = await fetch("https://oauth2.googleapis.com/token", {
+    method: "POST",
+    body: new URLSearchParams({ grant_type: "urn:ietf:params:oauth:grant-type:jwt-bearer", assertion }),
+  });
+  const token = await tokenRes.json();
+  if (!tokenRes.ok) {
+    return { step: "sign in", status: tokenRes.status, error: token.error_description ?? token.error };
+  }
+
+  const data = passData(issuerId);
+  const results = [];
+  for (const [kind, body] of [["flightClass", data.flightClass], ["flightObject", data.flightObject]] as const) {
+    const res = await fetch(`https://walletobjects.googleapis.com/walletobjects/v1/${kind}`, {
+      method: "POST",
+      headers: { authorization: `Bearer ${token.access_token}`, "content-type": "application/json" },
+      body: JSON.stringify(body),
+    });
+    const json = await res.json().catch(() => ({}));
+    results.push({ step: kind, status: res.status, error: json.error?.message ?? null });
+  }
+  return results;
 }

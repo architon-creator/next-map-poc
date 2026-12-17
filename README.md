@@ -12,3 +12,8 @@ npm run dev
 ```
 
 Open http://localhost:3000/map
+
+## MapLibre option
+
+A second version is at http://localhost:3000/map-maplibre, using MapLibre GL JS with free OpenFreeMap tiles (no API key).
+`npm run dev` and `npm run build` copy the MapLibre worker into `public/maplibre` first.

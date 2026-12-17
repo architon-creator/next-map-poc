@@ -1,28 +1,37 @@
 # Next map POC
 
-Simple Next.js app with an airline-style route map from Tokyo Narita, at `/map`.
+A Next.js app holding these proofs of concept. All data is sample data, not a real flight schedule or booking.
 
-- Add a city: add one line to `lib/routes.ts`.
-- Map component: `components/RouteMap.tsx` (d3-geo, topojson-client, world-atlas).
-- Sample data only. Not an official flight schedule.
+## POCs in this repo
+
+| POC | Page | Live link | Main files | Needs |
+|---|---|---|---|---|
+| Route map with D3 | `/map` | https://next-map-poc.vercel.app/map | `components/RouteMap.tsx`, `lib/routes.ts` | Nothing extra |
+| Route map with MapLibre | `/map-maplibre` | https://next-map-poc.vercel.app/map-maplibre | `components/MapLibreRouteMap.tsx`, `lib/routes.ts` | WebGL2 browser, OpenFreeMap tiles (no API key) |
+| Boarding pass with Google Wallet | `/boarding-pass` | https://next-map-poc.vercel.app/boarding-pass | `lib/boarding-pass.ts`, `lib/google-wallet.ts`, `app/api/wallet-pass/route.ts` | Google Wallet setup (below) |
+
+The Google Wallet issuer account is in demo mode, so only its admins, developers and test users can save the pass.
+
+## Run locally
 
 ```
 npm install
 npm run dev
 ```
 
-Open http://localhost:3000/map
+Then open http://localhost:3000 followed by a page from the table.
 
-## MapLibre option
+## Route maps
 
-A second version is at http://localhost:3000/map-maplibre, using MapLibre GL JS with free OpenFreeMap tiles (no API key).
-`npm run dev` and `npm run build` copy the MapLibre worker into `public/maplibre` first.
+- Add a city: add one line to `lib/routes.ts`.
+- The D3 map uses d3-geo, topojson-client and world-atlas.
+- `npm run dev` and `npm run build` first copy the MapLibre worker into `public/maplibre`.
 
 ## Boarding pass (Google Wallet)
 
 Page: `/boarding-pass`. Sample data is in `lib/boarding-pass.ts`.
 
-Set these environment variables (Vercel project settings, or `.env.local`). Never commit the key.
+Set these environment variables (Vercel project settings, or `.env.local`). Never commit the key. Redeploy after changing a value. The Issuer ID is digits only; it is not the Merchant ID (`BCR2...`).
 
 | Name | Value |
 |---|---|

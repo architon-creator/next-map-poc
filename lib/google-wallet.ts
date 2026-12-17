@@ -53,3 +53,42 @@ export function walletSaveUrl(issuerId: string, email: string, privateKey: strin
   );
   return `https://pay.google.com/gp/v/save/${jwt}`;
 }
+
+async function accessToken(email: string, privateKey: string) {
+  const now = Math.floor(Date.now() / 1000);
+  const assertion = signJwt(
+    {
+      iss: email,
+      scope: "https://www.googleapis.com/auth/wallet_object.issuer",
+      aud: "https://oauth2.googleapis.com/token",
+      iat: now,
+      exp: now + 600,
+    },
+    privateKey,
+  );
+  const res = await fetch("https://oauth2.googleapis.com/token", {
+    method: "POST",
+    body: new URLSearchParams({ grant_type: "urn:ietf:params:oauth:grant-type:jwt-bearer", assertion }),
+  });
+  const json = await res.json();
+  if (!res.ok) throw new Error(json.error_description ?? "Google sign-in failed");
+  return json.access_token as string;
+}
+
+/** Changes terminal and gate on the flight class, which updates every saved pass for the flight. */
+export async function updateGate(issuerId: string, email: string, privateKey: string, terminal: string, gate: string) {
+  const { flightClass } = passData(issuerId);
+  const token = await accessToken(email, privateKey);
+  const res = await fetch(`https://walletobjects.googleapis.com/walletobjects/v1/flightClass/${flightClass.id}`, {
+    method: "PATCH",
+    headers: { authorization: `Bearer ${token}`, "content-type": "application/json" },
+    body: JSON.stringify({
+      origin: { ...flightClass.origin, terminal, gate },
+      reviewStatus: "UNDER_REVIEW",
+    }),
+  });
+  if (!res.ok) {
+    const json = await res.json().catch(() => ({}));
+    throw new Error(json.error?.message ?? `Google returned ${res.status}`);
+  }
+}

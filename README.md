@@ -12,6 +12,10 @@ A Next.js app holding these proofs of concept. All data is sample data, not a re
 
 The Google Wallet issuer account is in demo mode, so only its admins, developers and test users can save the pass.
 
+## Update terminal and gate
+
+Page: `/update-gate`. It changes the flight class in Google Wallet, so saved passes update. Set `GATE_UPDATE_SECRET` (12 characters or more) next to the Google Wallet values. The `/boarding-pass` web page still shows the sample values in `lib/boarding-pass.ts`.
+
 ## Run locally
 
 ```

@@ -3,9 +3,6 @@ on:
   push:
     tags: ["**", "!apk-*"]
 permissions: {}
-concurrency:
-  group: notion-tag
-  queue: max
 jobs:
   notion:
     runs-on: ubuntu-latest

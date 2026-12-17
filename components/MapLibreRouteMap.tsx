@@ -46,6 +46,7 @@ export default function MapLibreRouteMap() {
   const [sel, setSel] = useState<Dest | null>(null);
   const [ready, setReady] = useState(false);
   const [failed, setFailed] = useState(false);
+  const [noWebGL, setNoWebGL] = useState(false);
 
   useEffect(() => {
     maplibregl.setWorkerUrl("/maplibre/maplibre-gl-worker.mjs");
@@ -54,14 +55,21 @@ export default function MapLibreRouteMap() {
       ...dest.map((d): [number, number] => [east(d.lon), d.lat]),
     ];
     const bounds = points.reduce((all, p) => all.extend(p), new maplibregl.LngLatBounds(points[0], points[0]));
-    const map = new maplibregl.Map({
-      container: box.current!,
-      style: STYLE,
-      bounds,
-      fitBoundsOptions: { padding: 40 },
-      dragRotate: false,
-      pitchWithRotate: false,
-    });
+    let map: maplibregl.Map;
+    try {
+      map = new maplibregl.Map({
+        container: box.current!,
+        style: STYLE,
+        bounds,
+        fitBoundsOptions: { padding: 40 },
+        dragRotate: false,
+        pitchWithRotate: false,
+      });
+    } catch {
+      // MapLibre needs WebGL2, which some browsers do not have.
+      setNoWebGL(true);
+      return;
+    }
     mapRef.current = map;
     map.addControl(new maplibregl.NavigationControl({ showCompass: false }));
 
@@ -119,7 +127,12 @@ export default function MapLibreRouteMap() {
 
   return (
     <div>
-      <div ref={box} style={{ width: "100%", height: "60vh" }} />
+      <div ref={box} style={{ width: "100%", height: "60vh", display: noWebGL ? "none" : undefined }} />
+      {noWebGL && (
+        <p role="alert" style={{ padding: "8px 16px" }}>
+          This browser cannot show the MapLibre map (WebGL2 is needed). <a href="/map">Open the D3 map</a>.
+        </p>
+      )}
       {failed && <p role="alert" style={{ padding: "8px 16px" }}>The map tiles could not be loaded.</p>}
       <p style={{ padding: "8px 16px" }}>
         {sel

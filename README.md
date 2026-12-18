@@ -9,6 +9,7 @@ A Next.js app holding these proofs of concept. All data is sample data, not a re
 | Route map with D3 | `/map` | https://next-map-poc.vercel.app/map | `components/RouteMap.tsx`, `lib/routes.ts` | Nothing extra |
 | Route map with MapLibre | `/map-maplibre` | https://next-map-poc.vercel.app/map-maplibre | `components/MapLibreRouteMap.tsx`, `lib/routes.ts` | WebGL2 browser, OpenFreeMap tiles (no API key) |
 | Boarding pass with Google Wallet | `/boarding-pass` | https://next-map-poc.vercel.app/boarding-pass | `lib/boarding-pass.ts`, `lib/google-wallet.ts`, `app/api/wallet-pass/route.ts` | Google Wallet setup (below) |
+| Checkout with payment redirect and Back-button guard | `/checkout/confirmation` | https://next-map-poc.vercel.app/checkout/confirmation | `app/checkout/*`, `app/mock-gateway/page.tsx`, `lib/checkout.ts`, `lib/use-back-lock.ts` | Nothing extra (set `NEXT_PUBLIC_PAYMENT_GATEWAY_URL` for a real payment site) |
 
 The Google Wallet issuer account is in demo mode, so only its admins, developers and test users can save the pass.
 

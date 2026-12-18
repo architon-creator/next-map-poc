@@ -10,7 +10,7 @@ jobs:
       - env:
           TOKEN: ${{ secrets.NOTION_TOKEN }}
           PAGE: ${{ secrets.NOTION_PAGE_ID }}
-          MESSAGE: ${{ github.event.head_commit.message }}
+          COMPONENT: ${{ vars.NOTION_COMPONENT || github.event.repository.name }}
         run: |
           if [ -z "$TOKEN" ] || [ -z "$PAGE" ]; then
             echo "::error::Add the NOTION_TOKEN and NOTION_PAGE_ID repository secrets."
@@ -30,28 +30,31 @@ jobs:
               -H "Content-Type: application/json"
           }
 
-          repo="$GITHUB_SERVER_URL/$GITHUB_REPOSITORY"
-          row=$(jq -n \
-            --arg date "$(TZ=Asia/Tokyo date '+%F %H:%M')" \
-            --arg tag "$GITHUB_REF_NAME" --arg tagurl "$repo/releases/tag/$GITHUB_REF_NAME" \
-            --arg sha "${GITHUB_SHA::7}" --arg shaurl "$repo/commit/$GITHUB_SHA" \
-            --arg by "$GITHUB_ACTOR" --arg msg "${MESSAGE%%$'\n'*}" '
-            def cell(t): [{type:"text", text:{content:t[0:200]}}];
-            def link(t; u): [{type:"text", text:{content:t, link:{url:u}}}];
-            {type:"table_row", table_row:{cells:[
-              cell($date), link($tag; $tagurl), link($sha; $shaurl), cell($by), cell($msg)]}}')
+          VERSION="$GITHUB_REF_NAME"
+          SHA="${GITHUB_SHA::7}"
+          DEPLOYED="$(TZ=Asia/Tokyo date '+%b %-d')"
 
-          # Add to the table on the page; create it the first time.
+          # Find the "What is deployed now" table (6 columns) on the page.
           page=$(notion "https://api.notion.com/v1/blocks/$id/children?page_size=100")
-          table=$(jq -r '[.results[] | select(.type=="table" and .table.table_width==5)][0].id // empty' <<<"$page")
-          if [ -n "$table" ]; then
-            jq -n --argjson row "$row" '{children:[$row]}' |
-              notion -X PATCH "https://api.notion.com/v1/blocks/$table/children" -d @- >/dev/null
-          else
-            jq -n --argjson row "$row" '
+          table=$(jq -r '[.results[] | select(.type=="table" and .table.table_width==6)][0].id // empty' <<<"$page")
+          if [ -z "$table" ]; then
+            echo "::error::Deployed table (6 columns) not found on the page."
+            exit 1
+          fi
+
+          # Find the row whose Component cell matches; update it, or add a new row.
+          rows=$(notion "https://api.notion.com/v1/blocks/$table/children?page_size=100")
+          row_id=$(jq -r --arg c "$COMPONENT" '[.results[] | select((.table_row.cells[0] | map(.plain_text) | join("")) == $c)][0].id // empty' <<<"$rows")
+
+          if [ -n "$row_id" ]; then
+            jq -c --arg id "$row_id" --arg v "$VERSION" --arg s "$SHA" --arg d "$DEPLOYED" '
               def cell(t): [{type:"text", text:{content:t}}];
-              {children:[{type:"table", table:{table_width:5, has_column_header:true, children:[
-                {type:"table_row", table_row:{cells:[cell("Date (JST)"), cell("Tag"), cell("Commit"), cell("By"), cell("Change")]}},
-                $row]}}]}' |
-              notion -X PATCH "https://api.notion.com/v1/blocks/$id/children" -d @- >/dev/null
+              .results[] | select(.id==$id)
+              | {table_row:{cells:(.table_row.cells | .[1]=cell($v) | .[2]=cell($s) | .[3]=cell($d))}}' <<<"$rows" |
+              notion -X PATCH "https://api.notion.com/v1/blocks/$row_id" -d @- >/dev/null
+          else
+            jq -n --arg c "$COMPONENT" --arg v "$VERSION" --arg s "$SHA" --arg d "$DEPLOYED" '
+              def cell(t): [{type:"text", text:{content:t}}];
+              {children:[{type:"table_row", table_row:{cells:[cell($c), cell($v), cell($s), cell($d), [], []]}}]}' |
+              notion -X PATCH "https://api.notion.com/v1/blocks/$table/children" -d @- >/dev/null
           fi

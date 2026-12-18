@@ -10,6 +10,7 @@ export default function CompletePage() {
   const router = useRouter();
   const [ready, setReady] = useState(false);
   const [blocked, setBlocked] = useState(false);
+  const [revealed, setRevealed] = useState(false);
 
   useEffect(() => {
     const q = new URLSearchParams(window.location.search);
@@ -28,6 +29,19 @@ export default function CompletePage() {
 
   if (!ready) return null;
 
+  // The tap below is the user interaction that arms the Back guard (see use-back-lock.ts).
+  if (!revealed) {
+    return (
+      <main style={{ maxWidth: 420, margin: "0 auto", padding: 16 }}>
+        <h1 style={{ fontSize: 20 }}>Payment received</h1>
+        <p>Thank you. Your payment was successful.</p>
+        <button onClick={() => setRevealed(true)} style={primary}>
+          View booking
+        </button>
+      </main>
+    );
+  }
+
   return (
     <main style={{ maxWidth: 420, margin: "0 auto", padding: 16 }}>
       <h1 style={{ fontSize: 20 }}>Booking complete</h1>
@@ -43,18 +57,20 @@ export default function CompletePage() {
       {/* replace, so the exit does not leave extra entries behind this page */}
       <button
         onClick={() => router.replace("/")}
-        style={{
-          width: "100%",
-          padding: 14,
-          borderRadius: 12,
-          border: "none",
-          background: "#0b2545",
-          color: "#fff",
-          fontSize: 16,
-        }}
+        style={primary}
       >
         Done
       </button>
     </main>
   );
 }
+
+const primary = {
+  width: "100%",
+  padding: 14,
+  borderRadius: 12,
+  border: "none",
+  background: "#0b2545",
+  color: "#fff",
+  fontSize: 16,
+};

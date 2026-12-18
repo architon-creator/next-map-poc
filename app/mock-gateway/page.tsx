@@ -9,7 +9,7 @@ export default function MockGatewayPage() {
   const [params, setParams] = useState<URLSearchParams | null>(null);
   useEffect(() => setParams(new URLSearchParams(window.location.search)), []);
 
-  const returnUrl = params?.get("returnUrl") ?? "/checkout/complete";
+  const returnUrl = params?.get("returnUrl") ?? "/checkout/return";
   const bookingId = params?.get("bookingId") ?? "";
   const amount = Number(params?.get("amount") ?? 0);
 

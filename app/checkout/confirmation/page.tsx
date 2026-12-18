@@ -19,8 +19,8 @@ export default function ConfirmationPage() {
     const check = () => {
       const state = getPaymentState(BOOKING.id);
       if (state === "paid") {
-        // Already paid: never show the pay button again, go to the completion page.
-        router.replace(`/checkout/complete?bookingId=${BOOKING.id}`);
+        // Already paid: never show the pay button again.
+        router.replace("/checkout/paid");
       } else if (state === "pending" || state === "cancelled") {
         // User came back from the payment site without finishing.
         setPaymentState(BOOKING.id, "cancelled");

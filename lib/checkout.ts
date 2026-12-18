@@ -56,3 +56,23 @@ export function readDepartLength(bookingId: string): number | null {
     return null;
   }
 }
+
+// Set by the return page when payment succeeds. The "paid" page reads it once, so it can
+// tell the first visit (show success) from a later one via Back (show the error).
+const justPaidKey = (bookingId: string) => `payment-just-paid:${bookingId}`;
+
+export function markJustPaid(bookingId: string) {
+  try {
+    window.sessionStorage.setItem(justPaidKey(bookingId), "1");
+  } catch {}
+}
+
+export function consumeJustPaid(bookingId: string): boolean {
+  try {
+    const v = window.sessionStorage.getItem(justPaidKey(bookingId));
+    window.sessionStorage.removeItem(justPaidKey(bookingId));
+    return v === "1";
+  } catch {
+    return false;
+  }
+}

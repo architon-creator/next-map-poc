@@ -35,3 +35,24 @@ export function setPaymentState(bookingId: string, state: PaymentState) {
 // Set NEXT_PUBLIC_PAYMENT_GATEWAY_URL to the real payment site. Default is the mock page.
 export const PAYMENT_GATEWAY_URL =
   process.env.NEXT_PUBLIC_PAYMENT_GATEWAY_URL ?? "/mock-gateway";
+
+// history.length when the user left for the payment site. The return page uses it to
+// work out how many history entries the payment trip added.
+const departKey = (bookingId: string) => `payment-depart-length:${bookingId}`;
+
+export function saveDepartLength(bookingId: string) {
+  try {
+    window.sessionStorage.setItem(departKey(bookingId), String(window.history.length));
+  } catch {
+    // storage blocked: the return page falls back to opening the completion page
+  }
+}
+
+export function readDepartLength(bookingId: string): number | null {
+  try {
+    const v = window.sessionStorage.getItem(departKey(bookingId));
+    return v ? Number(v) : null;
+  } catch {
+    return null;
+  }
+}

@@ -2,7 +2,13 @@
 
 import { useEffect, useState } from "react";
 import { useRouter } from "next/navigation";
-import { BOOKING, PAYMENT_GATEWAY_URL, getPaymentState, setPaymentState } from "@/lib/checkout";
+import {
+  BOOKING,
+  PAYMENT_GATEWAY_URL,
+  getPaymentState,
+  saveDepartLength,
+  setPaymentState,
+} from "@/lib/checkout";
 
 // Step 1: booking confirmation. "Pay now" sends the whole tab to the payment site.
 export default function ConfirmationPage() {
@@ -15,7 +21,7 @@ export default function ConfirmationPage() {
       if (state === "paid") {
         // Already paid: never show the pay button again, go to the completion page.
         router.replace(`/checkout/complete?bookingId=${BOOKING.id}`);
-      } else if (state === "pending") {
+      } else if (state === "pending" || state === "cancelled") {
         // User came back from the payment site without finishing.
         setPaymentState(BOOKING.id, "cancelled");
         setNotice("Payment was not completed. You can try again.");
@@ -30,7 +36,8 @@ export default function ConfirmationPage() {
 
   const payNow = () => {
     setPaymentState(BOOKING.id, "pending");
-    const returnUrl = `${window.location.origin}/checkout/complete`;
+    saveDepartLength(BOOKING.id);
+    const returnUrl = `${window.location.origin}/checkout/return`;
     const params = new URLSearchParams({
       bookingId: BOOKING.id,
       amount: String(BOOKING.amount),

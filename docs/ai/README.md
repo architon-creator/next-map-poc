@@ -12,6 +12,8 @@ This folder and the files below describe how the team uses Copilot agent mode.
 | `.vscode/mcp.json`                            | Shared MCP servers: Prismic, Figma, SonarQube. No secrets.                            |
 | `docs/templates/`                             | Story template and feature README template for the BA team.                           |
 | `docs/features/`                              | One folder per feature, with its README and stories.                                  |
+| `docs/ai/optional-tools.md`                   | Setup for Graphify (code graph) and Caveman (short replies). Per developer.           |
+| `.caveman.json`                               | Keeps Caveman off until a developer types `/caveman`.                                  |
 | `docs/ai/platform-team-brief.md`              | What the platform team should build or adopt, and the open decisions.                 |
 
 ## Daily flow for a developer

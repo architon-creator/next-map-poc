@@ -7,3 +7,7 @@ public/maplibre
 
 # Turborepo
 .turbo
+
+# Graphify (built locally by each developer)
+graphify-out/
+.graphify_python

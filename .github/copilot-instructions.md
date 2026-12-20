@@ -79,8 +79,8 @@ When a story needs new or changed labels, the story file has a "Labels" section.
 - **Sonar MCP:** before opening a pull request, check the changed files for issues and fix them. Do not suppress findings.
 - **GitHub CLI (`gh`):** fine for branches, pull requests and reading CI status. Never merge, never force-push, never delete branches you did not create.
 - **AWS CLI:** read-only only (describe, list, get, logs). Never run create, update, delete or deploy commands. Deployments go through CI/CD. Never print credentials.
-- **Graphify:** use its code graph to see what calls what before changing shared code. The generated graph output must be git-ignored or listed in the Biome, Sonar and Lefthook ignore lists.
-- **Caveman:** keep it off for specs, plans, reviews and pull request text. Those must be written in clear full sentences. It is a personal choice only, not a team rule.
+- **Graphify:** use its code graph (`graphify-out/GRAPH_REPORT.md` or `graphify query`) to see what calls what before changing shared code. The graph is built locally by each developer and is git-ignored. Setup: `docs/ai/optional-tools.md`.
+- **Caveman:** it is opt-in only (`.caveman.json` sets the default mode to manual). Do not use it for specs, plans, reviews or pull request text. Those must be written in clear full sentences. Setup: `docs/ai/optional-tools.md`.
 
 ## 6. Communication
 

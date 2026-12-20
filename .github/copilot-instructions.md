@@ -1,6 +1,6 @@
 # Copilot instructions
 
-These rules apply to every Copilot chat, agent session and code review in this repository. They are written for the Next.js monorepo team (18 developers, one-month sprints). Script names in the "Definition of done" table must match the real `package.json` of the repo this file lives in. Update that table first when you copy this file to a new repo.
+These rules apply to every Copilot chat, agent session and code review in this repository. They are written for the Next.js monorepo team (18 developers, one-month sprints). Script names in the "Definition of done" table must match the real `package.json` of the repo this file lives in. Update that table first when you copy this file to a new repo. In `next-map-poc` only `pnpm check` (type check, through Turborepo) and `pnpm build` exist today.
 
 ## 1. How we work
 

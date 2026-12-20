@@ -17,11 +17,25 @@ The Google Wallet issuer account is in demo mode, so only its admins, developers
 
 Page: `/update-gate`. It changes the flight class in Google Wallet, so saved passes update. Set `GATE_UPDATE_SECRET` (12 characters or more) next to the Google Wallet values. The `/boarding-pass` web page still shows the sample values in `lib/boarding-pass.ts`.
 
-## Run locally
+## Repository layout
+
+This is a pnpm and Turborepo monorepo. The Next.js web app stays at the repo root (so the Vercel deployment is unchanged). The mobile app lives in `apps/mobile`. Shared code can go in `packages/`.
 
 ```
-npm install
-npm run dev
+app/, components/, lib/   Next.js web app (root)
+apps/mobile               Expo app "flight-search"
+packages/                 shared packages (none yet)
+```
+
+## Run locally
+
+Use pnpm (Node 22 or newer). Run `corepack enable` once if `pnpm` is not found.
+
+```
+pnpm install
+pnpm dev          # web app
+pnpm mobile       # mobile app (Expo)
+pnpm check        # type check web and mobile through Turborepo
 ```
 
 Then open http://localhost:3000 followed by a page from the table.
@@ -30,7 +44,7 @@ Then open http://localhost:3000 followed by a page from the table.
 
 - Add a city: add one line to `lib/routes.ts`.
 - The D3 map uses d3-geo, topojson-client and world-atlas.
-- `npm run dev` and `npm run build` first copy the MapLibre worker into `public/maplibre`.
+- `pnpm dev` and `pnpm build` first copy the MapLibre worker into `public/maplibre`.
 
 ## Boarding pass (Google Wallet)
 

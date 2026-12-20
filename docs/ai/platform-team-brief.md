@@ -23,7 +23,8 @@ Prefer to **adopt an existing open skill pack for the generic process** (for exa
 | Skill                  | Job                                                                                                  | Done when                                                                                  |
 | ---------------------- | ---------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------ |
 | `story-to-plan`        | Read feature README, earlier stories and the story. List unclear points. Produce plan and test table. | Always asks before guessing. One test row per AC. No code written.                         |
-| `implement-from-story` | Build test-first, inside the AC, reusing earlier work. Update the feature README.                     | No out-of-scope code. No redefined shared models. README updated.                          |
+| `implement-from-story` | Build inside the AC, reusing earlier work, without Vitest tests (Phase A). Update the feature README. | No out-of-scope code. No redefined shared models. README updated. Hands over to tests.     |
+| `write-tests-from-story` | Phase B: write Vitest tests from the acceptance criteria after the feature is implemented.          | One or more tests per AC. No tests that only repeat the code. Bugs reported, not hidden.   |
 | `prismic-labels`       | Team Prismic flow: edit `en.json`, generate custom types, regenerate types, human-gated push/migrate. | Never hand-edits generated files. Never writes to Prismic without human approval.          |
 | `definition-of-done`   | Run Biome, typecheck, Vitest, Playwright, axe, Lefthook, Sonar MCP. Report AC coverage.               | Honest report. Never skips or loosens a check.                                             |
 | `pr-writer`            | Fill the PR template with the story link, AC table, checks and Prismic notes.                         | Table is complete. No claim of a check that did not run.                                   |
@@ -31,7 +32,8 @@ Prefer to **adopt an existing open skill pack for the generic process** (for exa
 ### Custom agents (draft in `.github/agents/`)
 
 - `planner`: plan only, no edits.
-- `implementer`: builds after an approved plan.
+- `implementer`: builds after an approved plan, without Vitest tests (Phase A).
+- `test-writer`: writes the Vitest tests at the end of the feature (Phase B).
 - `reviewer`: read-only review against the story and the quality gates. **Please restrict its tools** in the `tools` frontmatter so it cannot edit files.
 
 ## Requirements

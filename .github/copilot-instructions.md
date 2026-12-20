@@ -11,11 +11,12 @@ These rules apply to every Copilot chat, agent session and code review in this r
   2. every earlier story of the same feature (see `depends-on` in the story front matter),
   3. the story you are asked to build.
 - If there is no story file for the task, ask for one. For a very small fix (typo, dependency bump) you may continue without it.
+- **Two phases per story.** Phase A: implement the story **without writing Vitest tests**. Phase B: when the implementation is finished, write the Vitest tests with the `test-writer` agent (skill `write-tests-from-story`). The pull request is opened only after Phase B.
 - Build only what the acceptance criteria ask for. Do not add extra features. List anything extra as a suggestion in the pull request.
 - If the story is unclear or conflicts with a shared decision in the feature README, **stop and ask**. Do not guess. After it is resolved, update the README.
 - Reuse what earlier stories already built. Do not redefine shared models, components, types or Prismic content models.
 
-Skills that implement this flow: `story-to-plan`, `implement-from-story`, `definition-of-done`, `pr-writer`, `prismic-labels`. Agents: `planner`, `implementer`, `reviewer` (see `.github/agents/`).
+Skills that implement this flow: `story-to-plan`, `implement-from-story`, `write-tests-from-story`, `definition-of-done`, `pr-writer`, `prismic-labels`. Agents: `planner`, `implementer`, `test-writer`, `reviewer` (see `.github/agents/`).
 
 ## 2. Definition of done
 
@@ -34,7 +35,8 @@ A task is **not done** until every check below passes locally, or you have clear
 Rules for checks:
 
 - Never bypass hooks (`--no-verify`) and never disable a rule, test or check to make it pass. Fix the cause.
-- Every acceptance criterion needs at least one test (Vitest or Playwright). A new feature without tests is not done.
+- Vitest tests are written **after** the implementation (Phase B), not during it. Every acceptance criterion still needs at least one test (Vitest or Playwright) before the pull request is opened. A story without tests is not done.
+- Tests must be written from the **acceptance criteria**, not only from reading the code. See `write-tests-from-story`.
 - Every UI change needs an axe accessibility check on the affected page or component.
 - Do not add or change dependencies without saying so in the pull request. Snyk will scan them.
 

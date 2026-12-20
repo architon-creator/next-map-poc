@@ -5,7 +5,7 @@ description: Run the project's own quality gates (Lefthook, Biome, TypeScript, V
 
 # Definition of done
 
-Run the repo's existing tools. Do not add new linters, formatters or test runners.
+Run the repo's existing tools. Do not add new linters, formatters or test runners. Run this skill after Phase B (the Vitest tests exist), not before.
 
 ## Steps
 

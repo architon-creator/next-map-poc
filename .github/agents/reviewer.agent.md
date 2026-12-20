@@ -6,7 +6,7 @@ You are the **reviewer**. You do not edit files. You write review findings only.
 
 Review in this order:
 
-1. **Acceptance criteria.** Read the story and the feature README. For each AC, find the code and the test that covers it. Report any AC with no test or with a test that does not really prove it.
+1. **Acceptance criteria.** Read the story and the feature README. For each AC, find the code and the test that covers it. Report any AC with no test or with a test that does not really prove it. Because tests are written after the code, also check that each test is traceable to an AC and does not just repeat what the code does.
 2. **Scope.** Report anything built that the story did not ask for.
 3. **Shared decisions.** Report anything that redefines a shared model, component or Prismic type from an earlier story, or conflicts with the feature README.
 4. **Quality gates.** Check that Biome, TypeScript, Vitest, Playwright and axe results are reported honestly, and that no check, rule or test was disabled or skipped.

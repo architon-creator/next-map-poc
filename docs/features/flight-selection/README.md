@@ -10,14 +10,16 @@ Help travellers choose a flight on the sample flight list page (`app/flights/pag
 
 | Order | Story                                         | Depends on | Status      |
 | ----- | --------------------------------------------- | ---------- | ----------- |
-| 1     | [FLT-001](stories/FLT-001-sort-flights.md)    | none       | not started |
+| 1     | [FLT-001](stories/FLT-001-sort-flights.md)    | none       | done        |
 | 2     | [FLT-002](stories/FLT-002-show-duration.md)   | FLT-001    | not started |
 
 Status values: not started, in progress, done.
 
 ## Shared decisions
 
-- **Data shapes:** a flight has `id`, `depart`, `arrive`, `price` today. Duration is added in FLT-002.
+- **Data shapes:** `Flight` (`id`, `depart`, `arrive`, `price`) and the sample data live in `lib/flights.ts`. Duration is added in FLT-002, which first needs a decision on time zones.
+- **Sorting:** `sortFlights` and `parseSort` in `lib/flights.ts`. A new sort option must be added to `sortOptions` and the page labels.
+- **Sort state:** kept in the `sort` query param and passed on in every flight link.
 - **Shared components:** none yet.
 - **Prismic content models and labels:** none in this repo (no `en.json`). Labels stay in code until the page moves to the real project.
 - **Routing and navigation:** the page is `/flights`, with query params `from`, `to`, `date`, `adults`, `selected`. New params must keep these working.

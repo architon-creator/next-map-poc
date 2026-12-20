@@ -18,7 +18,7 @@ Use this skill after the plan is approved.
 4. Stay inside the story. If you find a useful extra change, do not make it. Write it down as a suggestion for the pull request.
 5. If the story conflicts with a shared decision in the feature README, stop and ask. When it is resolved, update the README.
 6. For any change to labels or Prismic models, follow the `prismic-labels` skill.
-7. When all ACs are implemented, run `pnpm biome check .` and the type check. Then hand over to the `test-writer` agent (skill `write-tests-from-story`) for Phase B. Include the list of ACs and edge cases from step 2.
+7. When all ACs are implemented, run `pnpm biome check .` (if the repo has Biome) and the type check. Then hand over to the `test-writer` agent (skill `write-tests-from-story`) for Phase B. Include the list of ACs and edge cases from step 2.
 8. After Phase B, run the `definition-of-done` skill.
 9. Update the feature README: story status, and any new shared decision (data shape, shared component, API contract, Prismic model).
 

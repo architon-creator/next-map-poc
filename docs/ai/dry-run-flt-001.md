@@ -61,3 +61,24 @@ These are the things the dry run showed that need fixing in the skills or the st
 - `docs/templates/feature-README.template.md`: data shape changes needed by a later story must be recorded before that story starts.
 
 The sample stories in this folder were left as they were, without the new section, so the planner output above still shows what the old template missed.
+
+## Phase A and B result (FLT-001 implemented)
+
+- **Phase A (no tests):** `lib/flights.ts` and `app/flights/page.tsx`. Type check and build passed. The running page was checked with `curl`: price order XX005, XX001, XX003; departure order XX003, XX001, XX005; an unknown `sort` keeps the data order; `sort` stays in the flight links.
+- **Phase B (tests):** `lib/flights.test.ts`, 8 Vitest tests, all passing. Reversing the price comparator made 2 tests fail, so the tests do catch a wrong sort.
+- **Added dependency:** `vitest` (dev dependency, workspace root) and a `test` script. Needed because the repo had no test runner.
+
+AC coverage:
+
+| AC   | Covered by                                                          | Result  |
+| ---- | ------------------------------------------------------------------- | ------- |
+| AC-1 | Vitest `AC-1` test                                                  | passed  |
+| AC-2 | Vitest `AC-2` test                                                  | passed  |
+| AC-3 | Checked by hand with `curl`. Needs a Playwright test.               | not automated |
+| AC-4 | Markup uses a labelled `nav` and `aria-current`. Needs Playwright with axe. | not automated |
+
+More findings:
+
+1. **`implement-from-story` says to run `pnpm biome check .`.** This repo has no Biome, so the step fails here. The skill should say "if the repo has Biome".
+2. **Two of four ACs cannot be covered by Vitest.** Behaviour in the browser (AC-3) and accessibility (AC-4) need Playwright. The skill correctly says to mark them, but the real project must have a place where those tests go.
+3. **The developer had to decide seven things the story left open.** They are recorded in the story under "Open questions". In a real sprint the BA team should answer them first.

@@ -11,7 +11,8 @@
     "typecheck": "tsc --noEmit",
     "check": "turbo run typecheck //#typecheck",
     "mobile": "pnpm --filter flight-search start",
-    "mobile:android": "pnpm --filter flight-search android"
+    "mobile:android": "pnpm --filter flight-search android",
+    "test": "vitest run"
   },
   "dependencies": {
     "d3-geo": "^3.1.2",
@@ -32,8 +33,9 @@
     "@types/react": "^19.3.4",
     "@types/topojson-client": "^3.1.5",
     "@types/topojson-specification": "^1.0.5",
+    "turbo": "^2.5.0",
     "typescript": "^5.9.3",
-    "turbo": "^2.5.0"
+    "vitest": "^5.1.2"
   },
   "packageManager": "pnpm@10.28.0"
 }

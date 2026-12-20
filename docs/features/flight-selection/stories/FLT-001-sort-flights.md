@@ -3,7 +3,7 @@ id: FLT-001
 title: Sort flights
 feature: flight-selection
 depends-on: []
-status: ready
+status: done
 figma: none
 ---
 
@@ -45,4 +45,9 @@ As a traveller, I want to sort the flight list, so that I can find the cheapest 
 
 ## Open questions
 
-- None.
+- Answered during the dry run (assumptions by the developer, to confirm with the BA team):
+  - Default order: the data order, no sort applied.
+  - The sort is kept in the URL as `?sort=price` or `?sort=departure`. Unknown values mean no sort.
+  - Control: two links in a `nav` labelled "Sort by". The active one has `aria-current="true"`.
+  - Ties keep the data order.
+  - Labels are plain strings in the page (this repo has no `en.json`).

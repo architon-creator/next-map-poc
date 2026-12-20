@@ -38,6 +38,18 @@ As a <user>, I want <goal>, so that <benefit>.
 - New or changed custom types or slices: none / list
 - Breaking change for editors: yes / no
 
+## Behaviour details
+
+Answer each line. Write "not applicable" instead of leaving it empty.
+
+- Default state (what the user sees before doing anything):
+- Where the state is kept (URL, session, server, device) and what happens on reload or back:
+- Empty, loading and error states:
+- Ordering, ties and limits (for lists):
+- Accessibility rule (label, keyboard, screen reader announcement):
+- Works in: browser / mobile web view / both
+- Depends on data or contract changes in another story: none / list
+
 ## Open questions
 
 - <question for the BA team, with the date it was asked>

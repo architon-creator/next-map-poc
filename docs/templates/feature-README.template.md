@@ -17,7 +17,7 @@ Status values: not started, in progress, done.
 
 Everything that more than one story must follow. Add to this list when a story makes a new decision.
 
-- **Data shapes:** <types, API contracts, where they live>
+- **Data shapes:** <types, API contracts, where they live. If a later story needs a change to a data shape, write the change here before that story starts.>
 - **Shared components:** <name and path>
 - **Prismic content models and labels:** <page keys, who owns the models>
 - **Routing and navigation:** <paths>

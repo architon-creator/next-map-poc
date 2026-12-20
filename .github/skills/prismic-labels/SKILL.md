@@ -5,6 +5,8 @@ description: Add or change page labels and Prismic custom types using the team f
 
 # Prismic labels flow
 
+First check that the repo has `apps/<app>/messages/en.json` and the `cms` package. If it does not (for example a proof-of-concept repo), do not create them. Keep labels as plain strings next to the code, tell the developer, and note in the pull request that the labels must go through this flow when the page moves to the real project. Then stop using this skill.
+
 Labels are the source of truth in `apps/<app>/messages/en.json`. Prismic custom types are **generated** from that file. Do not write custom type JSON by hand.
 
 ## Add or change labels

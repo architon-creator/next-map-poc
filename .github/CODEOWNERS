@@ -1,0 +1,9 @@
+# Team-wide AI behavior is reviewed like code.
+# Replace @architon-creator with your real team or user handles (for example @your-org/platform-team).
+
+/.github/copilot-instructions.md @architon-creator
+/.github/skills/ @architon-creator
+/.github/agents/ @architon-creator
+/.vscode/mcp.json @architon-creator
+/docs/ai/ @architon-creator
+/docs/templates/ @architon-creator

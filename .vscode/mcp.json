@@ -1,0 +1,45 @@
+{
+  "inputs": [
+    {
+      "id": "sonar-url",
+      "type": "promptString",
+      "description": "SonarQube server URL"
+    },
+    {
+      "id": "sonar-token",
+      "type": "promptString",
+      "description": "SonarQube user token",
+      "password": true
+    }
+  ],
+  "servers": {
+    "prismic": {
+      "type": "http",
+      "url": "https://mcp.prismic.io/mcp"
+    },
+    "figma": {
+      "type": "http",
+      "url": "https://mcp.figma.com/mcp"
+    },
+    "sonarqube": {
+      "type": "stdio",
+      "command": "docker",
+      "args": [
+        "run",
+        "--init",
+        "--pull=always",
+        "-i",
+        "--rm",
+        "-e",
+        "SONARQUBE_TOKEN",
+        "-e",
+        "SONARQUBE_URL",
+        "mcp/sonarqube"
+      ],
+      "env": {
+        "SONARQUBE_TOKEN": "${input:sonar-token}",
+        "SONARQUBE_URL": "${input:sonar-url}"
+      }
+    }
+  }
+}
